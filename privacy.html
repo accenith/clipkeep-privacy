@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Clipkeep for Vimeo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0f1620;
+        --fg: #e8f2ff;
+        --muted: #a9c0d9;
+        --accent: #2cb6d2;
+        --card: #132132;
+        --border: #2b3c53;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f4f7fb;
+          --fg: #122033;
+          --muted: #4d647a;
+          --card: #ffffff;
+          --border: #d5e0ec;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.55 system-ui, Segoe UI, sans-serif;
+        background: radial-gradient(1200px 600px at 10% -10%, rgba(44, 182, 210, 0.18), transparent),
+          var(--bg);
+        color: var(--fg);
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+      h1 {
+        font-size: 1.85rem;
+        margin: 0 0 0.35rem;
+      }
+      .meta {
+        color: var(--muted);
+        margin: 0 0 1.5rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 1.75rem 0 0.6rem;
+      }
+      p,
+      li {
+        color: var(--fg);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 0.55rem 0.65rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: rgba(44, 182, 210, 0.12);
+      }
+      a {
+        color: var(--accent);
+      }
+      footer {
+        margin-top: 2rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privacy Policy for Clipkeep for Vimeo</h1>
+      <p class="meta">Last updated: 2026-11-30</p>
+
+      <section class="card">
+        <p>
+          Clipkeep for Vimeo does not collect, sell, or upload personal data to servers
+          operated by Accenith Group. Downloads and processing happen on your device.
+          Network requests go only to Vimeo and its content delivery networks (CDNs) as
+          needed to fetch the video or captions you chose to save.
+        </p>
+      </section>
+
+      <h2>What Data We Handle</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Where it stays</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Download folder name preference</td>
+            <td>Chrome local storage on your device</td>
+            <td>Remember the folder name under Downloads</td>
+          </tr>
+          <tr>
+            <td>Short-lived download progress / job state</td>
+            <td>Chrome session storage on your device</td>
+            <td>Show progress and recover if the background worker restarts</td>
+          </tr>
+          <tr>
+            <td>Page / player session needed to authorize media</td>
+            <td>Browser only (tab + extension memory)</td>
+            <td>Resolve qualities and download videos you are already allowed to watch</td>
+          </tr>
+          <tr>
+            <td>Video / caption bytes</td>
+            <td>Your device (temporary blobs, then Downloads folder)</td>
+            <td>Complete the save you started</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>We do not operate an account system for this extension. We do not use analytics SDKs.</p>
+
+      <h2>How Data Is Stored</h2>
+      <ul>
+        <li>Preferences use Chrome local storage on your computer.</li>
+        <li>
+          Temporary download state uses Chrome session storage and is cleared when the
+          browser session ends or the job finishes.
+        </li>
+        <li>
+          Finished files are written to your Chrome Downloads folder via the browser
+          Downloads API.
+        </li>
+      </ul>
+      <p>Nothing is synced to Accenith Group servers.</p>
+
+      <h2>Network Requests</h2>
+      <p>
+        When you start a download, the extension may contact Vimeo-related hosts (for
+        example vimeo.com, player.vimeo.com, Vimeo CDNs, and related media hosts listed in
+        the extension permissions) only to obtain stream metadata and media for that
+        download. Those requests use the access you already have in the browser (for
+        example cookies or embed authorization on a page you unlocked).
+      </p>
+      <p>
+        On non-Vimeo sites that embed the player, Chrome may ask you to grant optional
+        access to that site so the extension can read the embedded player session. That
+        access is requested only when you use the feature and is not granted by default.
+      </p>
+
+      <h2>Data Sharing</h2>
+      <p>
+        We do not sell or share your data with third parties. Media providers (Vimeo /
+        CDNs) receive only the requests required to serve the media you asked to download,
+        under their own terms and privacy policies.
+      </p>
+
+      <h2>Data Retention and Deletion</h2>
+      <ul>
+        <li>Folder preference: kept until you change it or remove the extension.</li>
+        <li>Session download state: cleared when the job ends or the browser session ends.</li>
+        <li>Saved video files: remain in your Downloads folder until you delete them.</li>
+      </ul>
+      <p>
+        Uninstalling the extension removes its Chrome storage data. Downloaded files are
+        not deleted automatically.
+      </p>
+
+      <h2>Changes to This Policy</h2>
+      <p>
+        If our practices change, we will update this document and the “Last updated” date.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Privacy questions:
+        <a href="mailto:accenith.group@gmail.com">accenith.group@gmail.com</a><br />
+        Publisher: Accenith Group
+      </p>
+
+      <footer>
+        Vimeo is a trademark of its respective owner. This extension is not affiliated
+        with or endorsed by Vimeo.
+      </footer>
+    </main>
+  </body>
+</html>
