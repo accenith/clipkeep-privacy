@@ -88,7 +88,7 @@
   <body>
     <main>
       <h1>Privacy Policy for Clipkeep for Vimeo</h1>
-      <p class="meta">Last updated: 2026-12-16</p>
+      <p class="meta">Last updated: 2026-12-18</p>
 
       <section class="card">
         <p>
@@ -96,9 +96,9 @@
           on your device. Video and caption bytes are not uploaded. Off-device data sent to
           the Keyissuer license host (<code>licenses.keyissuer.com</code>) is (1) the license key you paste, to check whether Pro
           is active, and (2) anonymous free-quota check/consume requests. Those free-quota
-          calls use a first-party cookie on the Keyissuer host, a recovery token stored in
-          extension local storage, and—when Chrome is signed in—an opaque Chrome profile id
-          (not your email) so the free save limit can survive uninstall and cookie clearing.
+          calls use a first-party cookie on the Keyissuer host, plus a recovery token and
+          install UUID stored in extension local storage, so the free save limit can survive
+          cookie clearing while this install remains.
           Other network requests go to Vimeo and its content delivery networks (CDNs) as
           needed to fetch the video or captions you chose to save.
         </p>
@@ -150,9 +150,9 @@
             <td>Restore the same free subject after Keyissuer cookies are cleared. Issued by Keyissuer; not a client-invented id</td>
           </tr>
           <tr>
-            <td>Opaque Chrome profile id (when signed in)</td>
-            <td>Read via <code>chrome.identity</code> (no email); sent only on free-usage API calls as <code>chrome_profile_id</code></td>
-            <td>Keep the same free subject across reinstall while Chrome is signed in. Not your name or email</td>
+            <td>Extension install UUID (<code>installId</code>)</td>
+            <td>Chrome local storage on your device; sent on free-usage API calls as <code>install_id</code> and on Pro entitlement checks as <code>identifier</code></td>
+            <td>Keep the same free subject after Keyissuer cookies/cache are cleared while this install remains. A new UUID is created on reinstall</td>
           </tr>
         </tbody>
       </table>
@@ -178,8 +178,8 @@
         The license key and free-quota requests are sent only to the Keyissuer host
         configured in the extension. Video and caption bytes are not sent to that host.
         Clearing Keyissuer cookies alone does not reset the free limit while the recovery
-        token remains; clearing extension storage or reinstalling while Chrome is signed
-        out may start a new free window.
+        token or install UUID remains; clearing extension storage or reinstalling may start
+        a new free window.
       </p>
 
       <h2>Network Requests</h2>
@@ -198,9 +198,8 @@
       <p>
         On free-plan saves, the extension calls Keyissuer free-usage check/consume
         endpoints. Those calls may set or send an HttpOnly cookie on the Keyissuer host,
-        may send a stored recovery token, and may send an opaque Chrome profile id when
-        signed in. They do not include the video, the caption, the page address, or your
-        email.
+        and may send a stored recovery token and install UUID. They do not include the
+        video, the caption, the page address, or your email.
       </p>
       <p>
         On non-Vimeo sites that embed the player, Chrome may ask you to grant optional
@@ -214,8 +213,7 @@
         requests required to serve the media you asked to download, under their own terms
         and privacy policies. Keyissuer receives the license key so it can say whether Pro
         is active, and receives anonymous free-quota check/consume requests (subject
-        cookie, recovery token, and optional opaque profile id) so the free save limit
-        can be enforced.
+        cookie, recovery token, and install UUID) so the free save limit can be enforced.
       </p>
 
       <h2>Data Retention and Deletion</h2>
